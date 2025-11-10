@@ -2,6 +2,13 @@ pipeline {
     agent { label 'php-agent' }
 
     stages {
+        stage('PHP Lint') {
+            steps {
+                echo 'Проверка синтаксиса PHP...'
+                sh 'find src -name "*.php" -exec php -l {} \;'
+            }
+        }
+
         stage('Install Dependencies') {
             steps {
                 echo 'Установка зависимостей...'
