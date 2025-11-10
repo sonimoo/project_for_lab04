@@ -5,7 +5,7 @@ pipeline {
         stage('PHP Lint') {
             steps {
                 echo 'Проверка синтаксиса PHP...'
-                sh 'find src -name "*.php" -exec php -l {} \;'
+                sh '''find src -name "*.php" -exec php -l {} \;'''
             }
         }
 
