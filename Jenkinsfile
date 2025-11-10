@@ -5,9 +5,13 @@ pipeline {
         stage('PHP Lint') {
             steps {
                 echo 'Проверка синтаксиса PHP...'
-                sh '''find src -name "*.php" -exec php -l {} \;'''
+                sh '''
+                for file in $(find src -name "*.php"); do
+                    php -l "$file"
+                done
+                '''
             }
-        }
+}
 
         stage('Install Dependencies') {
             steps {
